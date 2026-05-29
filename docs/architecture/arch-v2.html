@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TIP — Architecture v2 (With API Layer)</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #060b18; color: #e2e8f0; font-family: 'Inter', sans-serif; padding: 40px; }
+    .header { margin-bottom: 32px; }
+    .badge { display: inline-block; background: #1a2a10; color: #22c55e; border: 1px solid #22c55e; border-radius: 6px; padding: 4px 12px; font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+    h1 { font-size: 24px; color: #fff; margin-bottom: 6px; }
+    p { color: #94a3b8; font-size: 14px; line-height: 1.6; }
+    .diagram-box { background: #0d1426; border: 1px solid #1e2a40; border-radius: 16px; padding: 40px; margin-top: 24px; }
+    .mermaid { display: flex; justify-content: center; }
+    .notes { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .note { background: #0d1426; border: 1px solid #1e2a40; border-radius: 12px; padding: 16px; }
+    .note h3 { color: #22c55e; font-size: 13px; margin-bottom: 8px; }
+    .note ul { color: #94a3b8; font-size: 12px; padding-left: 16px; line-height: 1.8; }
+    .footer { margin-top: 32px; text-align: center; color: #475569; font-size: 12px; border-top: 1px solid #1e2a40; padding-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="badge">VERSION 2 — API LAYER</span>
+    <h1>TIP Platform — Architecture v2</h1>
+    <p>Intermediate architecture — introduces a service/API abstraction layer, authentication module, and mock backend endpoints. Frontend decoupled from data source.</p>
+  </div>
+
+  <div class="diagram-box">
+    <div class="mermaid">
+graph TB
+    subgraph CLIENT["🖥️  CLIENT"]
+        B[Browser / User]
+    end
+
+    subgraph AUTH["🔐  AUTH LAYER"]
+        JWT[JWT Token]
+        LOGIN[Login Page]
+    end
+
+    subgraph FRONTEND["⚛️  REACT FRONTEND"]
+        direction TB
+        CTX[Auth Context]
+        SVC[API Service Layer<br/>src/services/api.ts]
+        CTX --> SVC
+        SVC --> D[Dashboard]
+        SVC --> TA[Threat Actors]
+        SVC --> IOC[IOCs]
+        SVC --> CV[CVEs]
+        SVC --> DW[Dark Web]
+        SVC --> FC[Forecasting]
+        SVC --> AI[AI Assistant]
+        SVC --> RP[Reports]
+    end
+
+    subgraph MOCK_API["🔧  MOCK API / SERVICE"]
+        direction LR
+        MA[Mock API Router]
+        MA --> TAS[ThreatActor Service]
+        MA --> IS[IOC Service]
+        MA --> CS[CVE Service]
+        MA --> DWS[DarkWeb Service]
+        MA --> AIS[AI Service]
+    end
+
+    subgraph DATA["📁  DATA LAYER"]
+        direction LR
+        J1[threatActors.json]
+        J2[iocs.json]
+        J3[cves.json]
+        J4[darkweb.json]
+        J5[forecasts.json]
+    end
+
+    subgraph ENV["⚙️  ENVIRONMENT"]
+        E[.env — API Keys, DB Config]
+    end
+
+    B --> LOGIN
+    LOGIN --> JWT
+    JWT --> CTX
+    FRONTEND --> MOCK_API
+    MOCK_API --> DATA
+    FRONTEND -.-> ENV
+
+    style CLIENT fill:#0d1f35,stroke:#06b6d4,color:#e2e8f0
+    style AUTH fill:#1a1535,stroke:#7c3aed,color:#e2e8f0
+    style FRONTEND fill:#0d1f35,stroke:#7c3aed,color:#e2e8f0
+    style MOCK_API fill:#0d2015,stroke:#22c55e,color:#e2e8f0
+    style DATA fill:#0d1f35,stroke:#f59e0b,color:#e2e8f0
+    style ENV fill:#0d1f35,stroke:#475569,color:#e2e8f0
+    </div>
+  </div>
+
+  <div class="notes">
+    <div class="note">
+      <h3>🆕 New in v2</h3>
+      <ul>
+        <li>API service abstraction layer</li>
+        <li>JWT-based authentication</li>
+        <li>Login page & route guards</li>
+        <li>Per-module service classes</li>
+        <li>Environment-aware data fetching</li>
+        <li>Error handling & loading states</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>🔄 Upgrade Path</h3>
+      <ul>
+        <li>Service layer → real REST API</li>
+        <li>Mock data → PostgreSQL queries</li>
+        <li>Local JWT → SSO / OAuth2</li>
+        <li>Static AI → OpenAI API</li>
+        <li>JSON files → database tables</li>
+        <li>Build → Docker containers</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>📋 Added Stack</h3>
+      <ul>
+        <li>React Context (Auth)</li>
+        <li>Axios / Fetch wrapper</li>
+        <li>JWT decode library</li>
+        <li>React Query (optional)</li>
+        <li>Protected Route HOC</li>
+        <li>Zustand (state mgmt)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    TIP — Threat Intelligence Platform &nbsp;|&nbsp; Architecture v2 — API Layer &nbsp;|&nbsp; May 2026
+  </div>
+
+  <script>
+    mermaid.initialize({ theme: 'dark', themeVariables: { background: '#0d1426', primaryColor: '#1e2a40', primaryTextColor: '#e2e8f0', lineColor: '#22c55e', edgeLabelBackground: '#0d1426' } });
+  </script>
+</body>
+</html>

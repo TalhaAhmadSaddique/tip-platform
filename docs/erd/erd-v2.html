@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TIP — ERD v2 (Extended Model)</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #060b18; color: #e2e8f0; font-family: 'Inter', sans-serif; padding: 40px; }
+    .header { margin-bottom: 32px; }
+    .badge { display: inline-block; background: #1a2a10; color: #22c55e; border: 1px solid #22c55e; border-radius: 6px; padding: 4px 12px; font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+    h1 { font-size: 24px; color: #fff; margin-bottom: 6px; }
+    p { color: #94a3b8; font-size: 14px; line-height: 1.6; }
+    .diagram-box { background: #0d1426; border: 1px solid #1e2a40; border-radius: 16px; padding: 40px; margin-top: 24px; overflow-x: auto; }
+    .mermaid { display: flex; justify-content: center; min-width: 800px; }
+    .legend { margin-top: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .leg-item { background: #0d1426; border: 1px solid #1e2a40; border-radius: 12px; padding: 16px; }
+    .leg-item h3 { color: #22c55e; font-size: 13px; margin-bottom: 8px; }
+    .leg-item ul { color: #94a3b8; font-size: 12px; padding-left: 16px; line-height: 1.8; }
+    .footer { margin-top: 32px; text-align: center; color: #475569; font-size: 12px; border-top: 1px solid #1e2a40; padding-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="badge">ERD VERSION 2 — EXTENDED MODEL</span>
+    <h1>TIP Platform — Entity Relationship Diagram v2</h1>
+    <p>Extended data model adding DarkWebAlert, ThreatForecast, Campaign, Tool, and Report entities. Represents a more complete threat intelligence data structure.</p>
+  </div>
+
+  <div class="diagram-box">
+    <div class="mermaid">
+erDiagram
+    THREAT_ACTOR {
+        string id PK
+        string name
+        string[] aliases
+        string origin
+        string motivation
+        string riskLevel
+        string[] targets
+        date recentActivity
+    }
+
+    IOC {
+        string id PK
+        string value
+        string type
+        string category
+        int confidence
+        string severity
+        string source
+        date firstSeen
+        date lastSeen
+    }
+
+    CVE {
+        string id PK
+        float cvss
+        string severity
+        string title
+        string patchStatus
+        bool exploitedInWild
+        date publishedDate
+    }
+
+    CAMPAIGN {
+        string id PK
+        string name
+        string threatActorId FK
+        date startDate
+        date endDate
+        string description
+        string[] targetSectors
+    }
+
+    TOOL {
+        string id PK
+        string name
+        string type
+        string threatActorId FK
+        string description
+        string[] capabilities
+    }
+
+    DARK_WEB_ALERT {
+        string id PK
+        string type
+        string source
+        string title
+        string summary
+        date date
+        string riskLevel
+        string actor
+        string price
+        bool verified
+    }
+
+    THREAT_FORECAST {
+        string id PK
+        string threatActorId FK
+        string targetOrg
+        string sector
+        int probability
+        string riskLevel
+        string[] attackVectors
+        string predictedWindow
+        string confidence
+    }
+
+    REPORT {
+        string id PK
+        string title
+        string type
+        string severity
+        date date
+        int pages
+        string author
+        string summary
+        string tlp
+    }
+
+    THREAT_ACTOR ||--o{ CAMPAIGN : "conducts"
+    THREAT_ACTOR ||--o{ TOOL : "uses"
+    THREAT_ACTOR ||--o{ IOC : "associated_with"
+    THREAT_ACTOR ||--o{ CVE : "exploits"
+    THREAT_ACTOR ||--o{ THREAT_FORECAST : "predicted_in"
+    CAMPAIGN ||--o{ IOC : "produces"
+    DARK_WEB_ALERT }o--|| THREAT_ACTOR : "attributed_to"
+    REPORT }o--o{ THREAT_ACTOR : "covers"
+    REPORT }o--o{ CVE : "references"
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="leg-item">
+      <h3>New: CAMPAIGN</h3>
+      <ul>
+        <li>Named attack campaigns</li>
+        <li>Linked to threat actor</li>
+        <li>Date range + targets</li>
+        <li>e.g. Operation Iron Tempest</li>
+      </ul>
+    </div>
+    <div class="leg-item">
+      <h3>New: TOOL</h3>
+      <ul>
+        <li>Malware & custom tools</li>
+        <li>Per-actor attribution</li>
+        <li>Capability tracking</li>
+        <li>e.g. X-Agent, BLINDINGCAN</li>
+      </ul>
+    </div>
+    <div class="leg-item">
+      <h3>New: DARK_WEB_ALERT</h3>
+      <ul>
+        <li>Forum posts, leaks, sales</li>
+        <li>Verified flag</li>
+        <li>Price tracking</li>
+        <li>Actor attribution</li>
+      </ul>
+    </div>
+    <div class="leg-item">
+      <h3>New: THREAT_FORECAST</h3>
+      <ul>
+        <li>TA vs Org predictions</li>
+        <li>Probability score 0-100</li>
+        <li>Attack vector list</li>
+        <li>Time window prediction</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    TIP — Threat Intelligence Platform &nbsp;|&nbsp; ERD v2 — Extended Model &nbsp;|&nbsp; May 2026
+  </div>
+
+  <script>
+    mermaid.initialize({ theme: 'dark', themeVariables: { background: '#0d1426', primaryColor: '#1e3050', primaryTextColor: '#e2e8f0', lineColor: '#22c55e', edgeLabelBackground: '#0d1426', attributeBackgroundColorEven: '#0d1426', attributeBackgroundColorOdd: '#111827' } });
+  </script>
+</body>
+</html>

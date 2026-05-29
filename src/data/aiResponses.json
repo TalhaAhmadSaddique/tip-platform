@@ -1,0 +1,37 @@
+{
+  "responses": [
+    {
+      "keywords": ["apt28", "fancy bear", "sofacy"],
+      "answer": "**APT28 (Fancy Bear)** is a Russian nation-state threat actor attributed to the GRU (General Staff Main Intelligence Directorate). Active since at least 2008, they primarily target government, military, and NATO-affiliated organizations.\n\n**Key TTPs:**\n- Initial Access via Spear Phishing (T1566)\n- Credential Dumping (T1003)\n- Living-off-the-land techniques\n\n**Notable Campaigns:** DNC Hack (2016), French Election interference (2017), Operation Pawn Storm\n\n**Risk Level:** Critical 🔴"
+    },
+    {
+      "keywords": ["lazarus", "hidden cobra", "zinc"],
+      "answer": "**Lazarus Group** is a North Korean APT attributed to the Reconnaissance General Bureau (RGB). They conduct both financial cybercrime and state espionage.\n\n**Key TTPs:**\n- Supply Chain Compromise (T1195)\n- Ransomware Deployment (T1486)\n- Cryptocurrency theft via AppleJeus\n\n**Notable Campaigns:** Sony Pictures Hack (2014), Bangladesh Bank Heist ($81M), WannaCry (2017)\n\n**Risk Level:** Critical 🔴"
+    },
+    {
+      "keywords": ["ioc", "indicator", "how to check"],
+      "answer": "**Checking IOCs (Indicators of Compromise):**\n\nYou can search the IOC database using:\n- **IP Addresses** → Check against threat feeds, geolocation, and ASN\n- **Domains** → WHOIS, DNS history, certificate analysis\n- **File Hashes** → VirusTotal, sandbox analysis\n- **URLs** → URLScan.io, Google Safe Browsing\n\n**Tools Integrated:** VirusTotal, Shodan, AbuseIPDB, MISP, OpenCTI\n\nNavigate to the **IOCs module** for the full database search."
+    },
+    {
+      "keywords": ["cve", "vulnerability", "cvss"],
+      "answer": "**CVE (Common Vulnerabilities and Exposures)** are publicly disclosed security vulnerabilities.\n\n**CVSS Score Ranges:**\n- 🔴 **Critical:** 9.0 - 10.0\n- 🟠 **High:** 7.0 - 8.9\n- 🟡 **Medium:** 4.0 - 6.9\n- 🟢 **Low:** 0.1 - 3.9\n\n**Currently monitored:** 8 CVEs in database\n- 3 Critical (actively exploited in wild)\n- 3 High severity\n- 2 Medium severity\n\nNavigate to the **CVEs module** for full details."
+    },
+    {
+      "keywords": ["dark web", "darkweb", "breach", "leak"],
+      "answer": "**Dark Web Monitoring** tracks mentions of your organization and sensitive data across:\n- Ransomware leak sites (LockBit, ALPHV, etc.)\n- Hacker forums (BreachForums, XSS.is)\n- Paste sites\n- Telegram channels\n- Dark marketplaces\n\n**Current Alerts (Last 7 Days):**\n- 🔴 2 Critical data leaks detected\n- 🟠 3 Malware/exploit sales\n- 🟡 2 Credential dumps\n- 🔵 1 DDoS service offering\n\nNavigate to the **Dark Web module** for full feed."
+    },
+    {
+      "keywords": ["ransomware", "lockbit", "encrypt"],
+      "answer": "**Ransomware Threat Landscape (May 2026):**\n\n**Most Active Groups:**\n1. LockBit 4.0 - Most prolific, 34 victims this month\n2. ALPHV/BlackCat - Healthcare focus\n3. Cl0p - Supply chain attacks\n4. Royal Ransomware - Infrastructure targeting\n\n**Common Initial Access Vectors:**\n- Phishing emails (42%)\n- Exposed RDP (28%)\n- VPN vulnerabilities (18%)\n- Supply chain (12%)\n\n**Prevention:** Patch management, MFA, network segmentation, offline backups."
+    },
+    {
+      "keywords": ["mitre", "att&ck", "ttps", "tactics"],
+      "answer": "**MITRE ATT&CK Framework** is a knowledge base of adversary tactics and techniques.\n\n**14 Tactics (Enterprise):**\n1. Reconnaissance\n2. Resource Development\n3. Initial Access\n4. Execution\n5. Persistence\n6. Privilege Escalation\n7. Defense Evasion\n8. Credential Access\n9. Discovery\n10. Lateral Movement\n11. Collection\n12. Command & Control\n13. Exfiltration\n14. Impact\n\nView per-actor TTP heatmaps in the **Threat Actors module**."
+    },
+    {
+      "keywords": ["forecast", "prediction", "upcoming", "threat"],
+      "answer": "**Threat Forecast - Next 30 Days:**\n\n🔴 **Critical Predictions:**\n- APT28 targeting NATO orgs (92% probability)\n- Lazarus Group crypto exchange attack (95% probability)\n- Sandworm ICS/energy targeting (88% probability)\n\n📈 **Trend:** Ransomware attacks increased 24% vs last month\n\n🎯 **Highest Risk Sectors:**\n1. Defense (96%)\n2. Government (94%)\n3. Finance (91%)\n\nSee full forecasting matrix in the **Threat Forecasting module**."
+    }
+  ],
+  "defaultResponse": "I can help you with threat intelligence queries. Try asking about:\n- Specific threat actors (e.g., 'Tell me about APT28')\n- IOC analysis\n- CVE vulnerabilities\n- Dark web monitoring\n- MITRE ATT&CK TTPs\n- Threat forecasting\n- Ransomware groups"
+}

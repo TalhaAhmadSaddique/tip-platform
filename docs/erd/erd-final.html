@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TIP — ERD Final (Full Production Schema)</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #060b18; color: #e2e8f0; font-family: 'Inter', sans-serif; padding: 40px; }
+    .header { margin-bottom: 32px; }
+    .badge { display: inline-block; background: #2a1010; color: #ef4444; border: 1px solid #ef4444; border-radius: 6px; padding: 4px 12px; font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+    h1 { font-size: 24px; color: #fff; margin-bottom: 6px; }
+    p { color: #94a3b8; font-size: 14px; line-height: 1.6; }
+    .diagram-box { background: #0d1426; border: 1px solid #1e2a40; border-radius: 16px; padding: 40px; margin-top: 24px; overflow-x: auto; }
+    .mermaid { min-width: 1100px; }
+    .legend { margin-top: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .leg-item { background: #0d1426; border: 1px solid #1e2a40; border-radius: 12px; padding: 16px; }
+    .leg-item h3 { color: #ef4444; font-size: 13px; margin-bottom: 8px; }
+    .leg-item ul { color: #94a3b8; font-size: 12px; padding-left: 16px; line-height: 1.8; }
+    .table-count { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .tc { background: #0d1426; border: 1px solid #1e2a40; border-radius: 8px; padding: 8px 14px; font-size: 12px; }
+    .tc span { color: #ef4444; font-weight: 700; margin-right: 6px; }
+    .footer { margin-top: 32px; text-align: center; color: #475569; font-size: 12px; border-top: 1px solid #1e2a40; padding-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="badge">FINAL — FULL PRODUCTION SCHEMA</span>
+    <h1>TIP Platform — Entity Relationship Diagram Final</h1>
+    <p>Complete production database schema with 13 entities covering all modules: Users, RBAC, Threat Actors, TTPs, IOCs, CVEs, Campaigns, Tools, Dark Web, Forecasting, Organizations, Reports, and Audit Logs.</p>
+  </div>
+
+  <div class="table-count">
+    <div class="tc"><span>13</span>Entities / Tables</div>
+    <div class="tc"><span>20+</span>Relationships</div>
+    <div class="tc"><span>RBAC</span>Role-Based Access Control</div>
+    <div class="tc"><span>Audit</span>Full Audit Trail</div>
+    <div class="tc"><span>MITRE</span>ATT&amp;CK Integration</div>
+  </div>
+
+  <div class="diagram-box">
+    <div class="mermaid">
+erDiagram
+    USER {
+        uuid id PK
+        string email
+        string passwordHash
+        string role
+        string name
+        bool isActive
+        timestamp lastLogin
+        timestamp createdAt
+    }
+
+    ROLE {
+        uuid id PK
+        string name
+        string[] permissions
+        string description
+    }
+
+    ORGANIZATION {
+        uuid id PK
+        string name
+        string sector
+        string country
+        string[] domains
+        string riskScore
+        timestamp createdAt
+    }
+
+    THREAT_ACTOR {
+        uuid id PK
+        string name
+        string[] aliases
+        string origin
+        string motivation
+        string type
+        string riskLevel
+        string[] targets
+        text description
+        date recentActivity
+        timestamp createdAt
+        timestamp updatedAt
+    }
+
+    TTP {
+        uuid id PK
+        string techniqueId
+        string name
+        string tactic
+        string description
+        string url
+    }
+
+    THREAT_ACTOR_TTP {
+        uuid id PK
+        uuid threatActorId FK
+        uuid ttpId FK
+        int usageScore
+    }
+
+    CAMPAIGN {
+        uuid id PK
+        uuid threatActorId FK
+        string name
+        date startDate
+        date endDate
+        text description
+        string[] targetSectors
+    }
+
+    TOOL {
+        uuid id PK
+        uuid threatActorId FK
+        string name
+        string type
+        text description
+        string[] capabilities
+        string[] hashes
+    }
+
+    IOC {
+        uuid id PK
+        string value
+        string type
+        string category
+        int confidence
+        string severity
+        string source
+        date firstSeen
+        date lastSeen
+        string[] tags
+        int reports
+        uuid createdBy FK
+        timestamp createdAt
+    }
+
+    CVE {
+        uuid id PK
+        string cveId
+        float cvss
+        string severity
+        string title
+        text description
+        string[] affectedProducts
+        date publishedDate
+        date patchDate
+        string patchStatus
+        bool exploitAvailable
+        bool exploitedInWild
+        string cwe
+        string[] references
+    }
+
+    DARK_WEB_ALERT {
+        uuid id PK
+        string type
+        string source
+        string title
+        text summary
+        date date
+        string riskLevel
+        string actor
+        string price
+        bool verified
+        string status
+        string[] tags
+        string[] dataTypes
+        timestamp createdAt
+    }
+
+    THREAT_FORECAST {
+        uuid id PK
+        uuid threatActorId FK
+        uuid organizationId FK
+        int probability
+        string riskLevel
+        string[] attackVectors
+        string predictedWindow
+        string confidence
+        text notes
+        date lastActivity
+        timestamp createdAt
+    }
+
+    REPORT {
+        uuid id PK
+        string title
+        string type
+        string severity
+        date publishedDate
+        int pages
+        uuid authorId FK
+        text summary
+        text content
+        string tlp
+        string format
+        string[] tags
+        timestamp createdAt
+    }
+
+    AUDIT_LOG {
+        uuid id PK
+        uuid userId FK
+        string action
+        string entity
+        uuid entityId
+        jsonb oldValue
+        jsonb newValue
+        string ipAddress
+        timestamp createdAt
+    }
+
+    USER }o--|| ROLE : "has"
+    USER ||--o{ REPORT : "authors"
+    USER ||--o{ IOC : "creates"
+    USER ||--o{ AUDIT_LOG : "generates"
+    THREAT_ACTOR ||--o{ CAMPAIGN : "conducts"
+    THREAT_ACTOR ||--o{ TOOL : "uses"
+    THREAT_ACTOR ||--o{ THREAT_ACTOR_TTP : "mapped_to"
+    TTP ||--o{ THREAT_ACTOR_TTP : "used_by"
+    THREAT_ACTOR ||--o{ IOC : "associated_with"
+    THREAT_ACTOR ||--o{ CVE : "exploits"
+    THREAT_ACTOR ||--o{ THREAT_FORECAST : "predicted_in"
+    ORGANIZATION ||--o{ THREAT_FORECAST : "targeted_by"
+    CAMPAIGN ||--o{ IOC : "produces"
+    DARK_WEB_ALERT }o--o| THREAT_ACTOR : "attributed_to"
+    REPORT }o--o{ THREAT_ACTOR : "covers"
+    REPORT }o--o{ CVE : "references"
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="leg-item">
+      <h3>👤 User & Access</h3>
+      <ul>
+        <li>USER — platform users</li>
+        <li>ROLE — RBAC roles</li>
+        <li>Permissions per role</li>
+        <li>Audit trail on all actions</li>
+      </ul>
+    </div>
+    <div class="leg-item">
+      <h3>🎯 Threat Intelligence</h3>
+      <ul>
+        <li>THREAT_ACTOR — APT groups</li>
+        <li>TTP — MITRE techniques</li>
+        <li>CAMPAIGN — named ops</li>
+        <li>TOOL — malware & tools</li>
+      </ul>
+    </div>
+    <div class="leg-item">
+      <h3>🔍 Indicators & Vuln</h3>
+      <ul>
+        <li>IOC — all indicator types</li>
+        <li>CVE — vulnerability db</li>
+        <li>DARK_WEB_ALERT — feeds</li>
+        <li>Source tracking + reports</li>
+      </ul>
+    </div>
+    <div class="leg-item">
+      <h3>📊 Analysis & Output</h3>
+      <ul>
+        <li>ORGANIZATION — targets</li>
+        <li>THREAT_FORECAST — predictions</li>
+        <li>REPORT — TLP-classified docs</li>
+        <li>AUDIT_LOG — full history</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    TIP — Threat Intelligence Platform &nbsp;|&nbsp; ERD Final — Full Production Schema &nbsp;|&nbsp; May 2026
+  </div>
+
+  <script>
+    mermaid.initialize({ theme: 'dark', themeVariables: { background: '#0d1426', primaryColor: '#1e3050', primaryTextColor: '#e2e8f0', lineColor: '#ef4444', edgeLabelBackground: '#0d1426', attributeBackgroundColorEven: '#0d1426', attributeBackgroundColorOdd: '#111827' } });
+  </script>
+</body>
+</html>

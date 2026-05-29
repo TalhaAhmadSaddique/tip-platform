@@ -1,0 +1,28 @@
+{
+  "ips": [
+    { "id": "ip-001", "value": "185.220.101.45", "type": "IP", "category": "C2 Server", "confidence": 95, "severity": "Critical", "firstSeen": "2026-04-10", "lastSeen": "2026-05-28", "tags": ["APT28", "C2", "Malware"], "source": "MISP", "country": "Russia", "asn": "AS44477", "reports": 12 },
+    { "id": "ip-002", "value": "45.142.212.100", "type": "IP", "category": "Tor Exit Node", "confidence": 88, "severity": "High", "firstSeen": "2026-03-15", "lastSeen": "2026-05-27", "tags": ["Tor", "Anonymizer", "DarkWeb"], "source": "AbuseIPDB", "country": "Netherlands", "asn": "AS210644", "reports": 8 },
+    { "id": "ip-003", "value": "91.219.236.179", "type": "IP", "category": "Phishing Host", "confidence": 78, "severity": "High", "firstSeen": "2026-05-01", "lastSeen": "2026-05-26", "tags": ["Phishing", "Lazarus"], "source": "VirusTotal", "country": "Ukraine", "asn": "AS35804", "reports": 5 },
+    { "id": "ip-004", "value": "194.165.16.11", "type": "IP", "category": "Scanner", "confidence": 70, "severity": "Medium", "firstSeen": "2026-04-20", "lastSeen": "2026-05-25", "tags": ["Scanning", "Recon"], "source": "Shodan", "country": "Iran", "asn": "AS58224", "reports": 3 },
+    { "id": "ip-005", "value": "23.106.160.188", "type": "IP", "category": "Botnet C2", "confidence": 92, "severity": "Critical", "firstSeen": "2026-02-10", "lastSeen": "2026-05-29", "tags": ["Botnet", "C2", "Emotet"], "source": "MISP", "country": "USA", "asn": "AS13335", "reports": 22 },
+    { "id": "ip-006", "value": "109.248.148.42", "type": "IP", "category": "Malware Distribution", "confidence": 85, "severity": "High", "firstSeen": "2026-05-10", "lastSeen": "2026-05-28", "tags": ["Malware", "Distribution"], "source": "OpenCTI", "country": "Romania", "asn": "AS9050", "reports": 7 }
+  ],
+  "domains": [
+    { "id": "dom-001", "value": "secure-update-microsoft.com", "type": "Domain", "category": "Phishing", "confidence": 98, "severity": "Critical", "firstSeen": "2026-05-15", "lastSeen": "2026-05-29", "tags": ["Phishing", "Microsoft", "Impersonation"], "source": "VirusTotal", "registrar": "Namecheap", "reports": 18 },
+    { "id": "dom-002", "value": "login-paypal-secure.net", "type": "Domain", "category": "Phishing", "confidence": 96, "severity": "Critical", "firstSeen": "2026-05-20", "lastSeen": "2026-05-28", "tags": ["Phishing", "PayPal", "Finance"], "source": "MISP", "registrar": "GoDaddy", "reports": 14 },
+    { "id": "dom-003", "value": "apt28-c2-panel.xyz", "type": "Domain", "category": "C2 Server", "confidence": 91, "severity": "Critical", "firstSeen": "2026-04-01", "lastSeen": "2026-05-27", "tags": ["APT28", "C2"], "source": "OpenCTI", "registrar": "Porkbun", "reports": 9 },
+    { "id": "dom-004", "value": "crypto-exchange-support.io", "type": "Domain", "category": "Scam", "confidence": 82, "severity": "High", "firstSeen": "2026-05-05", "lastSeen": "2026-05-26", "tags": ["Crypto", "Scam", "Lazarus"], "source": "AbuseIPDB", "registrar": "Epik", "reports": 6 },
+    { "id": "dom-005", "value": "windowsupdate-kb44123.com", "type": "Domain", "category": "Malware", "confidence": 94, "severity": "Critical", "firstSeen": "2026-04-25", "lastSeen": "2026-05-29", "tags": ["Malware", "Dropper", "Fake Update"], "source": "VirusTotal", "registrar": "Namecheap", "reports": 11 }
+  ],
+  "hashes": [
+    { "id": "hash-001", "value": "a3f8b2c1d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1", "type": "SHA256", "category": "Ransomware", "confidence": 99, "severity": "Critical", "firstSeen": "2026-05-18", "lastSeen": "2026-05-29", "tags": ["Ransomware", "LockBit", "Encryption"], "source": "VirusTotal", "fileName": "invoice_urgent.exe", "fileSize": "2.4 MB", "reports": 31 },
+    { "id": "hash-002", "value": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8", "type": "SHA256", "category": "Trojan", "confidence": 95, "severity": "Critical", "firstSeen": "2026-05-10", "lastSeen": "2026-05-27", "tags": ["Trojan", "Backdoor", "APT41"], "source": "MISP", "fileName": "setup.exe", "fileSize": "1.8 MB", "reports": 19 },
+    { "id": "hash-003", "value": "d41d8cd98f00b204e9800998ecf8427e", "type": "MD5", "category": "Spyware", "confidence": 87, "severity": "High", "firstSeen": "2026-04-20", "lastSeen": "2026-05-25", "tags": ["Spyware", "Keylogger"], "source": "OpenCTI", "fileName": "chrome_update.dll", "fileSize": "856 KB", "reports": 8 },
+    { "id": "hash-004", "value": "b94f6f125c79e3a5ffaa826f584c010d09e39d25", "type": "SHA1", "category": "Dropper", "confidence": 78, "severity": "High", "firstSeen": "2026-05-12", "lastSeen": "2026-05-28", "tags": ["Dropper", "Stage1"], "source": "VirusTotal", "fileName": "report.pdf.exe", "fileSize": "512 KB", "reports": 5 }
+  ],
+  "urls": [
+    { "id": "url-001", "value": "http://185.220.101.45/malware/payload.bin", "type": "URL", "category": "Malware Download", "confidence": 97, "severity": "Critical", "firstSeen": "2026-05-20", "lastSeen": "2026-05-29", "tags": ["Malware", "C2", "APT28"], "source": "MISP", "reports": 15 },
+    { "id": "url-002", "value": "https://secure-update-microsoft.com/office365/login", "type": "URL", "category": "Phishing Page", "confidence": 98, "severity": "Critical", "firstSeen": "2026-05-22", "lastSeen": "2026-05-29", "tags": ["Phishing", "O365", "Credential Theft"], "source": "VirusTotal", "reports": 23 },
+    { "id": "url-003", "value": "http://91.219.236.179/gate.php", "type": "URL", "category": "C2 Endpoint", "confidence": 90, "severity": "Critical", "firstSeen": "2026-05-01", "lastSeen": "2026-05-26", "tags": ["C2", "Gate", "Botnet"], "source": "OpenCTI", "reports": 11 }
+  ]
+}

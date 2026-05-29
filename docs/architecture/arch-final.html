@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TIP — Architecture Final (Full Production)</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #060b18; color: #e2e8f0; font-family: 'Inter', sans-serif; padding: 40px; }
+    .header { margin-bottom: 32px; }
+    .badge { display: inline-block; background: #2a1010; color: #ef4444; border: 1px solid #ef4444; border-radius: 6px; padding: 4px 12px; font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+    h1 { font-size: 24px; color: #fff; margin-bottom: 6px; }
+    p { color: #94a3b8; font-size: 14px; line-height: 1.6; max-width: 900px; }
+    .flow-bar { display: flex; align-items: center; gap: 10px; margin: 24px 0; flex-wrap: wrap; }
+    .flow-step { background: #0d1426; border: 1px solid #1e2a40; border-radius: 8px; padding: 8px 16px; font-size: 12px; color: #94a3b8; }
+    .flow-step strong { color: #06b6d4; display: block; font-size: 13px; margin-bottom: 2px; }
+    .flow-arrow { color: #ef4444; font-size: 18px; font-weight: bold; }
+    .diagram-box { background: #0d1426; border: 1px solid #1e2a40; border-radius: 16px; padding: 40px; margin-top: 8px; overflow-x: auto; }
+    .mermaid { min-width: 1000px; }
+    .notes { margin-top: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .note { background: #0d1426; border: 1px solid #1e2a40; border-radius: 12px; padding: 16px; }
+    .note h3 { font-size: 12px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .note ul { color: #94a3b8; font-size: 12px; padding-left: 16px; line-height: 1.8; }
+    .footer { margin-top: 32px; text-align: center; color: #475569; font-size: 12px; border-top: 1px solid #1e2a40; padding-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="badge">FINAL — FULL PRODUCTION ARCHITECTURE</span>
+    <h1>TIP Platform — Architecture Final</h1>
+    <p>
+      FastAPI background services continuously ingest threat intelligence from external feeds into PostgreSQL tables.
+      Separate FastAPI route handlers expose this data as a REST API.
+      React frontend connects to these routes to serve the analyst UI.
+    </p>
+  </div>
+
+  <!-- Data Flow Bar -->
+  <div class="flow-bar">
+    <div class="flow-step"><strong>① External TI Feeds</strong>MISP · VT · NVD · Dark Web</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><strong>② FastAPI Ingestion Workers</strong>Celery tasks / cron jobs</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><strong>③ PostgreSQL Tables</strong>threat_actors · iocs · cves · etc.</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><strong>④ FastAPI REST Routes</strong>/api/v1/threat-actors · /iocs · /cves</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><strong>⑤ React Frontend</strong>Dashboard · Modules · AI Chat</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><strong>⑥ Analyst</strong>Browser / Cloudflare Tunnel</div>
+  </div>
+
+  <div class="diagram-box">
+    <div class="mermaid">
+graph TB
+
+    subgraph FEEDS["🌐  EXTERNAL THREAT INTELLIGENCE FEEDS"]
+        direction LR
+        MISP[MISP\nIOC Feed]
+        VT[VirusTotal\nFile · URL · IP]
+        OC[OpenCTI\nCTI Platform]
+        SHD[Shodan\nAsset Intel]
+        NVD[NVD\nCVE Feed]
+        ABIP[AbuseIPDB\nIP Reputation]
+        DWF[Dark Web\nMonitoring Feed]
+    end
+
+    subgraph INGEST["⚙️  FASTAPI — INGESTION LAYER  (Background Workers)"]
+        direction LR
+        W1[IOC Ingestion\nWorker]
+        W2[CVE Sync\nWorker]
+        W3[ThreatActor\nUpdate Worker]
+        W4[DarkWeb\nCrawler Worker]
+        W5[Forecast\nEngine Worker]
+        Q[Task Queue\nCelery + Redis]
+        Q --> W1 & W2 & W3 & W4 & W5
+    end
+
+    subgraph DB["🗄️  POSTGRESQL DATABASE  (Tables)"]
+        direction LR
+        T1[(threat_actors)]
+        T2[(iocs)]
+        T3[(cves)]
+        T4[(dark_web_alerts)]
+        T5[(threat_forecasts)]
+        T6[(campaigns)]
+        T7[(tools)]
+        T8[(reports)]
+        T9[(users)]
+        T10[(audit_logs)]
+    end
+
+    subgraph CACHE["⚡  REDIS"]
+        RC[Session Cache\nAPI Response Cache\nTask Queue]
+    end
+
+    subgraph API["🚀  FASTAPI — REST API ROUTES  (Application Backend)"]
+        direction TB
+        R0[main.py\nFastAPI App]
+        R0 --> R1[POST /auth/login\nGET /auth/me]
+        R0 --> R2[GET /api/v1/threat-actors\nGET /api/v1/threat-actors/:id]
+        R0 --> R3[GET /api/v1/iocs\nPOST /api/v1/iocs]
+        R0 --> R4[GET /api/v1/cves\nGET /api/v1/cves/:id]
+        R0 --> R5[GET /api/v1/darkweb\nGET /api/v1/darkweb/alerts]
+        R0 --> R6[GET /api/v1/forecasts\nGET /api/v1/forecasts/ta-org]
+        R0 --> R7[POST /api/v1/ai/chat\nGET /api/v1/ai/suggest]
+        R0 --> R8[GET /api/v1/reports\nPOST /api/v1/reports]
+    end
+
+    subgraph AI["🤖  AI SERVICES"]
+        GPT[OpenAI GPT-4o\nAI Assistant]
+        RAG[RAG Engine\nEmbeddings + Vector DB]
+    end
+
+    subgraph FRONTEND["⚛️  REACT FRONTEND  (Vite + TypeScript)"]
+        direction LR
+        SVC[API Service Layer\nsrc/services/api.ts]
+        SVC --> MOD[All Modules\nDashboard · TA · IOC · CVE\nDarkWeb · Forecast · AI · Reports]
+    end
+
+    subgraph USER["👤  END USER"]
+        BR[Browser]
+        CF[Cloudflare Tunnel\nor Nginx Reverse Proxy]
+    end
+
+    FEEDS --> INGEST
+    W1 --> T2
+    W2 --> T3
+    W3 --> T1
+    W4 --> T4
+    W5 --> T5
+    DB --> API
+    CACHE --> API
+    API --> CACHE
+    R7 --> AI
+    API --> FRONTEND
+    FRONTEND --> CF
+    CF --> BR
+
+    style FEEDS fill:#0d1f10,stroke:#22c55e,color:#e2e8f0
+    style INGEST fill:#1a1535,stroke:#7c3aed,color:#e2e8f0
+    style DB fill:#1a1010,stroke:#ef4444,color:#e2e8f0
+    style CACHE fill:#1a1010,stroke:#ef4444,color:#e2e8f0
+    style API fill:#0d1f35,stroke:#06b6d4,color:#e2e8f0
+    style AI fill:#1a1535,stroke:#a855f7,color:#e2e8f0
+    style FRONTEND fill:#0d1f35,stroke:#7c3aed,color:#e2e8f0
+    style USER fill:#0d1426,stroke:#475569,color:#e2e8f0
+    </div>
+  </div>
+
+  <div class="notes">
+    <div class="note">
+      <h3 style="color:#22c55e;">⚙️ Ingestion Layer</h3>
+      <ul>
+        <li>FastAPI + Celery workers</li>
+        <li>Scheduled via cron / beat</li>
+        <li>Each feed → dedicated worker</li>
+        <li>Redis as task queue broker</li>
+        <li>Writes directly to DB tables</li>
+        <li>Deduplication on insert</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3 style="color:#ef4444;">🗄️ Database Tables</h3>
+      <ul>
+        <li>threat_actors</li>
+        <li>iocs (ip/domain/hash/url)</li>
+        <li>cves + cve_actor_map</li>
+        <li>dark_web_alerts</li>
+        <li>threat_forecasts</li>
+        <li>users + audit_logs</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3 style="color:#06b6d4;">🚀 API Routes</h3>
+      <ul>
+        <li>FastAPI with Pydantic models</li>
+        <li>JWT Bearer authentication</li>
+        <li>SQLAlchemy ORM + Alembic</li>
+        <li>Swagger UI auto-generated</li>
+        <li>Redis response caching</li>
+        <li>Rate limiting per user</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3 style="color:#a855f7;">⚛️ Frontend Connect</h3>
+      <ul>
+        <li>axios / fetch to API routes</li>
+        <li>VITE_API_BASE_URL from .env</li>
+        <li>React Query for caching</li>
+        <li>JWT stored in httpOnly cookie</li>
+        <li>Cloudflare tunnel for demo</li>
+        <li>Nginx reverse proxy for prod</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    TIP — Threat Intelligence Platform &nbsp;|&nbsp; Architecture Final — Full Production &nbsp;|&nbsp; May 2026
+  </div>
+
+  <script>
+    mermaid.initialize({
+      theme: 'dark',
+      themeVariables: {
+        background: '#0d1426',
+        primaryColor: '#1e2a40',
+        primaryTextColor: '#e2e8f0',
+        lineColor: '#06b6d4',
+        edgeLabelBackground: '#0d1426'
+      }
+    });
+  </script>
+</body>
+</html>

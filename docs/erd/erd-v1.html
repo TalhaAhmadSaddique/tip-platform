@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TIP — ERD v1 (Core Entities)</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #060b18; color: #e2e8f0; font-family: 'Inter', sans-serif; padding: 40px; }
+    .header { margin-bottom: 32px; }
+    .badge { display: inline-block; background: #1e2a40; color: #06b6d4; border: 1px solid #06b6d4; border-radius: 6px; padding: 4px 12px; font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+    h1 { font-size: 24px; color: #fff; margin-bottom: 6px; }
+    p { color: #94a3b8; font-size: 14px; line-height: 1.6; }
+    .diagram-box { background: #0d1426; border: 1px solid #1e2a40; border-radius: 16px; padding: 40px; margin-top: 24px; overflow-x: auto; }
+    .mermaid { display: flex; justify-content: center; }
+    .legend { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .leg-item { background: #0d1426; border: 1px solid #1e2a40; border-radius: 12px; padding: 16px; }
+    .leg-item h3 { color: #06b6d4; font-size: 13px; margin-bottom: 8px; }
+    .leg-item ul { color: #94a3b8; font-size: 12px; padding-left: 16px; line-height: 1.8; }
+    .footer { margin-top: 32px; text-align: center; color: #475569; font-size: 12px; border-top: 1px solid #1e2a40; padding-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="badge">ERD VERSION 1 — CORE ENTITIES</span>
+    <h1>TIP Platform — Entity Relationship Diagram v1</h1>
+    <p>Basic data model with 3 core entities: ThreatActor, IOC, and CVE. This represents the minimum viable data structure for a threat intelligence platform.</p>
+  </div>
+
+  <div class="diagram-box">
+    <div class="mermaid">
+erDiagram
+    THREAT_ACTOR {
+        string id PK
+        string name
+        string[] aliases
+        string origin
+        string flag
+        string motivation
+        string type
+        string active
+        string riskLevel
+        string[] targets
+        string description
+        date recentActivity
+    }
+
+    IOC {
+        string id PK
+        string value
+        string type
+        string category
+        int confidence
+        string severity
+        date firstSeen
+        date lastSeen
+        string[] tags
+        string source
+        int reports
+    }
+
+    CVE {
+        string id PK
+        float cvss
+        string severity
+        string title
+        string description
+        string[] affectedProducts
+        date publishedDate
+        date patchDate
+        string patchStatus
+        bool exploitAvailable
+        bool exploitedInWild
+        string cwe
+    }
+
+    THREAT_ACTOR ||--o{ IOC : "uses"
+    THREAT_ACTOR ||--o{ CVE : "exploits"
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="leg-item">
+      <h3>THREAT_ACTOR</h3>
+      <ul>
+        <li>6 records (APT28, Lazarus, etc.)</li>
+        <li>PK: string id (ta-001..)</li>
+        <li>Links to IOCs and CVEs</li>
+        <li>Contains TTPs array</li>
+      </ul>
+    </div>
+    <div class="leg-item">
+      <h3>IOC</h3>
+      <ul>
+        <li>18 records (IPs, Domains, Hashes, URLs)</li>
+        <li>PK: string id (ip-001..)</li>
+        <li>Multi-type (IP/Domain/Hash/URL)</li>
+        <li>Confidence scored 0-100</li>
+      </ul>
+    </div>
+    <div class="leg-item">
+      <h3>CVE</h3>
+      <ul>
+        <li>8 records tracked</li>
+        <li>PK: CVE-YYYY-NNNNN format</li>
+        <li>CVSS score 0.0-10.0</li>
+        <li>Links back to threat actors</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    TIP — Threat Intelligence Platform &nbsp;|&nbsp; ERD v1 — Core Entities &nbsp;|&nbsp; May 2026
+  </div>
+
+  <script>
+    mermaid.initialize({ theme: 'dark', themeVariables: { background: '#0d1426', primaryColor: '#1e3050', primaryTextColor: '#e2e8f0', lineColor: '#06b6d4', edgeLabelBackground: '#0d1426', attributeBackgroundColorEven: '#0d1426', attributeBackgroundColorOdd: '#111827' } });
+  </script>
+</body>
+</html>

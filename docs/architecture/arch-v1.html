@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TIP — Architecture v1 (MVP Frontend)</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #060b18; color: #e2e8f0; font-family: 'Inter', sans-serif; padding: 40px; }
+    .header { margin-bottom: 32px; }
+    .badge { display: inline-block; background: #1e2a40; color: #06b6d4; border: 1px solid #06b6d4; border-radius: 6px; padding: 4px 12px; font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+    h1 { font-size: 24px; color: #fff; margin-bottom: 6px; }
+    p { color: #94a3b8; font-size: 14px; line-height: 1.6; }
+    .diagram-box { background: #0d1426; border: 1px solid #1e2a40; border-radius: 16px; padding: 40px; margin-top: 24px; }
+    .mermaid { display: flex; justify-content: center; }
+    .notes { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .note { background: #0d1426; border: 1px solid #1e2a40; border-radius: 12px; padding: 16px; }
+    .note h3 { color: #06b6d4; font-size: 13px; margin-bottom: 8px; }
+    .note ul { color: #94a3b8; font-size: 12px; padding-left: 16px; line-height: 1.8; }
+    .footer { margin-top: 32px; text-align: center; color: #475569; font-size: 12px; border-top: 1px solid #1e2a40; padding-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="badge">VERSION 1 — MVP</span>
+    <h1>TIP Platform — Architecture v1</h1>
+    <p>Initial MVP architecture — pure frontend with static dummy data. No backend, no database. Built for rapid prototyping and demo purposes.</p>
+  </div>
+
+  <div class="diagram-box">
+    <div class="mermaid">
+graph TB
+    subgraph CLIENT["🖥️  CLIENT LAYER"]
+        B[Browser]
+    end
+
+    subgraph FRONTEND["⚛️  REACT FRONTEND  —  Vite + TypeScript"]
+        direction TB
+        R[React Router v6]
+        R --> D[Dashboard]
+        R --> TA[Threat Actors]
+        R --> IOC[IOCs]
+        R --> CV[CVEs]
+        R --> DW[Dark Web]
+        R --> FC[Forecasting]
+        R --> AI[AI Assistant]
+        R --> RP[Reports]
+    end
+
+    subgraph DATA["📁  STATIC DATA LAYER"]
+        direction LR
+        J1[threatActors.json]
+        J2[iocs.json]
+        J3[cves.json]
+        J4[darkweb.json]
+        J5[forecasts.json]
+        J6[aiResponses.json]
+    end
+
+    subgraph CONFIG["⚙️  CONFIG"]
+        E[.env file]
+        V[vite.config.ts]
+    end
+
+    B --> FRONTEND
+    FRONTEND --> DATA
+    FRONTEND -.-> CONFIG
+
+    style CLIENT fill:#0d1f35,stroke:#06b6d4,color:#e2e8f0
+    style FRONTEND fill:#0d1f35,stroke:#7c3aed,color:#e2e8f0
+    style DATA fill:#0d1f35,stroke:#f59e0b,color:#e2e8f0
+    style CONFIG fill:#0d1f35,stroke:#475569,color:#e2e8f0
+    </div>
+  </div>
+
+  <div class="notes">
+    <div class="note">
+      <h3>✅ What's Included</h3>
+      <ul>
+        <li>React + TypeScript + Vite</li>
+        <li>Tailwind CSS dark theme</li>
+        <li>React Router v6</li>
+        <li>Static JSON dummy data</li>
+        <li>All 8 UI modules</li>
+        <li>Recharts visualizations</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>❌ Not Included</h3>
+      <ul>
+        <li>No backend server</li>
+        <li>No real database</li>
+        <li>No authentication</li>
+        <li>No real API calls</li>
+        <li>No live threat feeds</li>
+        <li>No user management</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>📋 Tech Stack</h3>
+      <ul>
+        <li>React 18 + TypeScript</li>
+        <li>Vite 8.x (bundler)</li>
+        <li>Tailwind CSS v3</li>
+        <li>Recharts (charts)</li>
+        <li>Lucide React (icons)</li>
+        <li>React Router DOM v6</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    TIP — Threat Intelligence Platform &nbsp;|&nbsp; Architecture v1 — MVP Frontend &nbsp;|&nbsp; May 2026
+  </div>
+
+  <script>
+    mermaid.initialize({ theme: 'dark', themeVariables: { background: '#0d1426', primaryColor: '#1e2a40', primaryTextColor: '#e2e8f0', lineColor: '#06b6d4', edgeLabelBackground: '#0d1426' } });
+  </script>
+</body>
+</html>
